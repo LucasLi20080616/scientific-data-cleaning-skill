@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "source": "示例：请替换为真实数据字典、逐字段单位/QC规则、清洗工单的出处定位（如 paper.pdf 第 3 页表 2、dictionary.csv、workorder.md 第 X 条）。",
+  "primary_key": ["sample_id"],
+  "dedup": { "keep": "first", "note": "keep 可选 first / most_complete；近似重复已按 norm_key 归一（小写、去空格、去单位连字符/中点）。跨表合并时先统一主键表示再做对齐。" },
+  "fields": [
+    {
+      "column": "conc_mgL",
+      "semantic": "某指标浓度",
+      "numeric": true,
+      "unit": "mg/L",
+      "target_unit": "mg/L",
+      "unit_factor": 1.0,
+      "limits": { "min": 0.0, "max": 100.0 },
+      "missing_map": { "-999": "missing", "NA": "missing", "<LOD": "below_lod", "未检测": "not_detected" },
+      "zero_valid": true,
+      "outlier_method": "iqr",
+      "source": "dictionary:字段[conc] 单位 mg/L；qc_rules:0<=x<=100"
+    },
+    {
+      "column": "recovery_pct",
+      "semantic": "回收率",
+      "numeric": true,
+      "unit": "%",
+      "target_unit": "%",
+      "unit_factor": 1.0,
+      "limits": { "min": 0.0, "max": 120.0 },
+      "missing_map": { "NA": "missing" },
+      "zero_valid": true,
+      "outlier_method": "",
+      "source": "dictionary:字段[recovery] 单位 %；qc_rules:0<=x<=120"
+    },
+    {
+      "column": "sample_id",
+      "semantic": "样品编号",
+      "numeric": false,
+      "unit": "",
+      "target_unit": "",
+      "unit_factor": 1.0,
+      "limits": {},
+      "missing_map": { "": "missing" },
+      "zero_valid": false,
+      "outlier_method": "",
+      "source": "dictionary:字段[sample_id] 主键"
+    }
+  ]
+}
